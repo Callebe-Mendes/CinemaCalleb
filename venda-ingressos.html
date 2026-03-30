@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venda de Ingressos - CineCallebe</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-danger">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span class="cinecalebe-logo">🎬 CineCallebe</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cadastro-filmes.html">Filmes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cadastro-salas.html">Salas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cadastro-sessoes.html">Sessões</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="venda-ingressos.html">Vender Ingressos</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container py-5">
+            <h1 class="mb-4"><span class="text-danger">🎫</span> Venda de Ingressos</h1>
+
+            <div class="row mb-5">
+                <div class="col-lg-5">
+                    <div class="card bg-dark border-danger shadow-lg">
+                        <div class="card-header bg-danger">
+                            <h5 class="card-title mb-0 text-dark fw-bold">Vender Ingressos</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="formIngresso">
+                                <div class="mb-3">
+                                    <label for="ingressoSessao" class="form-label text-danger fw-bold">Sessão:</label>
+                                    <select class="form-select bg-secondary text-light border-danger" id="ingressoSessao" required onchange="atualizarPrecoIngresso()">
+                                        <option value="">Selecione uma sessão...</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="ingressoQuantidade" class="form-label text-danger fw-bold">Quantidade de Ingressos:</label>
+                                    <input type="number" class="form-control bg-secondary text-light border-danger" id="ingressoQuantidade" required min="1" value="1">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="ingressoNomeCliente" class="form-label text-danger fw-bold">Nome do Cliente:</label>
+                                    <input type="text" class="form-control bg-secondary text-light border-danger" id="ingressoNomeCliente" required placeholder="Ex: João Silva">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="ingressoTipoPagamento" class="form-label text-danger fw-bold">Tipo de Pagamento (select: Cartão, Pix, Dinheiro):</label>
+                                    <select class="form-select bg-secondary text-light border-danger" id="ingressoTipoPagamento" required>
+                                        <option value="">Selecione...</option>
+                                        <option value="Cartão">Cartão</option>
+                                        <option value="Pix">Pix</option>
+                                        <option value="Dinheiro">Dinheiro</option>
+                                    </select>
+                                </div>
+
+                                <div class="alert alert-danger mb-3">
+                                    <strong>Total:</strong> <span id="totalValor">R$ 0.00</span>
+                                </div>
+
+                                <button type="submit" class="btn btn-danger w-100 fw-bold">
+                                    <i class="bi bi-credit-card"></i> Confirmar Venda
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="card bg-dark border-danger shadow-lg">
+                        <div class="card-header bg-danger">
+                            <h5 class="card-title mb-0 text-dark fw-bold">Ingressos Vendidos</h5>
+                        </div>
+                        <div class="card-body" style="max-height: 600px; overflow-y: auto;">
+                            <div id="ingressosList" class="list-group">
+                                <p class="text-light text-center py-3">Nenhum ingresso vendido ainda...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumo de Vendas -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="card bg-dark border-danger shadow-lg">
+                        <div class="card-header bg-danger">
+                            <h5 class="card-title mb-0 text-dark fw-bold">📊 Resumo de Vendas</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row text-center">
+                                <div class="col-md-4">
+                                    <h5 class="text-danger">Total de Ingressos Vendidos</h5>
+                                    <h2 class="text-light" id="totalIngressos">0</h2>
+                                </div>
+                                <div class="col-md-4">
+                                    <h5 class="text-danger">Faturamento Total</h5>
+                                    <h2 class="text-light" id="faturamentoTotal">R$ 0.00</h2>
+                                </div>
+                                <div class="col-md-4">
+                                    <h5 class="text-danger">Ticket Médio</h5>
+                                    <h2 class="text-light" id="ticketMedio">R$ 0.00</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark border-top border-danger text-center py-4 text-light">
+        <p>&copy; 2026 CineCallebe - Sistema de Controle de Cinema</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        let precoAtual = 0;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            carregarSessoes();
+            carregarIngressos();
+            atualizarResumo();
+
+            document.getElementById('formIngresso').addEventListener('submit', function(e) {
+                e.preventDefault();
+                venderIngresso();
+            });
+
+            document.getElementById('ingressoQuantidade').addEventListener('change', function() {
+                atualizarPrecoIngresso();
+            });
+        });
+
+        function carregarSessoes() {
+            const sessoes = JSON.parse(localStorage.getItem('cinecalebe_sessoes')) || [];
+            const select = document.getElementById('ingressoSessao');
+
+            select.innerHTML = '<option value="">Selecione uma sessão...</option>';
+
+            sessoes.forEach(sessao => {
+                if (sessao.lugaresDisponiveis > 0) {
+                    const option = document.createElement('option');
+                    option.value = sessao.id;
+                    option.textContent = `${sessao.filmeName} - ${new Date(sessao.data).toLocaleDateString('pt-BR')} ${sessao.hora} (${sessao.lugaresDisponiveis} lugares)`;
+                    select.appendChild(option);
+                }
+            });
+        }
+
+        function atualizarPrecoIngresso() {
+            const sessaoId = parseInt(document.getElementById('ingressoSessao').value);
+            const quantidade = parseInt(document.getElementById('ingressoQuantidade').value) || 1;
+
+            if (!sessaoId) {
+                document.getElementById('totalValor').textContent = 'R$ 0.00';
+                return;
+            }
+
+            const sessoes = JSON.parse(localStorage.getItem('cinecalebe_sessoes')) || [];
+            const sessao = sessoes.find(s => s.id === sessaoId);
+
+            if (!sessao) {
+                alert('Sessão não encontrada!');
+                return;
+            }
+
+            if (quantidade > sessao.lugaresDisponiveis) {
+                alert(`Apenas ${sessao.lugaresDisponiveis} lugares disponíveis!`);
+                document.getElementById('ingressoQuantidade').value = sessao.lugaresDisponiveis;
+                return;
+            }
+
+            precoAtual = sessao.preco;
+            const total = preco = sessao.preco * quantidade;
+            document.getElementById('totalValor').textContent = `R$ ${total.toFixed(2)}`;
+        }
+
+        function venderIngresso() {
+            const sessaoId = parseInt(document.getElementById('ingressoSessao').value);
+            const quantidade = parseInt(document.getElementById('ingressoQuantidade').value);
+            const nomeCliente = document.getElementById('ingressoNomeCliente').value.trim();
+            const tipoPagamento = document.getElementById('ingressoTipoPagamento').value;
+
+            if (!sessaoId || !quantidade || !nomeCliente || !tipoPagamento) {
+                alert('Por favor, preencha todos os campos!');
+                return;
+            }
+
+            const sessoes = JSON.parse(localStorage.getItem('cinecalebe_sessoes')) || [];
+            const sessao = sessoes.find(s => s.id === sessaoId);
+
+            if (!sessao || quantidade > sessao.lugaresDisponiveis) {
+                alert('Situação da sessão alterada. Verifique os lugares disponíveis!');
+                carregarSessoes();
+                return;
+            }
+
+            const ingressos = JSON.parse(localStorage.getItem('cinecalebe_ingressos')) || [];
+            const ingresso = {
+                id: Date.now(),
+                sessaoId,
+                filmeName: sessao.filmeName,
+                nomeCliente,
+                quantidade,
+                preco: sessao.preco,
+                total: sessao.preco * quantidade,
+                tipoPagamento,
+                data: new Date().toLocaleDateString('pt-BR'),
+                hora: new Date().toLocaleTimeString('pt-BR')
+            };
+
+            ingressos.push(ingresso);
+            localStorage.setItem('cinecalebe_ingressos', JSON.stringify(ingressos));
+
+            // Atualizar lugares disponíveis
+            sessao.lugaresDisponiveis -= quantidade;
+            sessao.lugaresVendidos = (sessao.lugaresVendidos || 0) + quantidade;
+            const indice = sessoes.findIndex(s => s.id === sessaoId);
+            sessoes[indice] = sessao;
+            localStorage.setItem('cinecalebe_sessoes', JSON.stringify(sessoes));
+
+            alert(`${quantidade} ingresso(s) vendido(s) com sucesso!`);
+            document.getElementById('formIngresso').reset();
+            document.getElementById('totalValor').textContent = 'R$ 0.00';
+            carregarSessoes();
+            carregarIngressos();
+            atualizarResumo();
+        }
+
+        function carregarIngressos() {
+            const ingressos = JSON.parse(localStorage.getItem('cinecalebe_ingressos')) || [];
+            const lista = document.getElementById('ingressosList');
+
+            if (ingressos.length === 0) {
+                lista.innerHTML = '<p class="text-light text-center py-3">Nenhum ingresso vendido ainda...</p>';
+                return;
+            }
+
+            lista.innerHTML = ingressos.reverse().map(ingresso => `
+                <div class="list-group-item bg-secondary text-light border-danger mb-2 p-3 rounded">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="flex-grow-1">
+                            <h6 class="mb-2 text-danger fw-bold">${ingresso.filmeName}</h6>
+                            <small class="d-block">👤 Cliente: ${ingresso.nomeCliente}</small>
+                            <small class="d-block">🎫 Quantidade: ${ingresso.quantidade} ingresso(s)</small>
+                            <small class="d-block">💰 Valor unitário: R$ ${ingresso.preco.toFixed(2)}</small>
+                            <small class="d-block">💳 Total: <span class="text-success fw-bold">R$ ${ingresso.total.toFixed(2)}</span></small>
+                            <small class="d-block">💳 Pagamento: ${ingresso.tipoPagamento}</small>
+                            <small class="d-block">📅 ${ingresso.data} às ${ingresso.hora}</small>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deletarIngresso(${ingresso.id})">
+                            Remover
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deletarIngresso(id) {
+            if (confirm('Tem certeza que deseja remover esta venda?')) {
+                const ingressos = JSON.parse(localStorage.getItem('cinecalebe_ingressos')) || [];
+                const ingresso = ingressos.find(i => i.id === id);
+
+                if (ingresso) {
+                    // Devolver os lugares à sessão
+                    const sessoes = JSON.parse(localStorage.getItem('cinecalebe_sessoes')) || [];
+                    const sessao = sessoes.find(s => s.id === ingresso.sessaoId);
+                    if (sessao) {
+                        sessao.lugaresDisponiveis += ingresso.quantidade;
+                        sessao.lugaresVendidos = (sessao.lugaresVendidos || 0) - ingresso.quantidade;
+                        const indice = sessoes.findIndex(s => s.id === ingresso.sessaoId);
+                        sessoes[indice] = sessao;
+                        localStorage.setItem('cinecalebe_sessoes', JSON.stringify(sessoes));
+                    }
+                }
+
+                const novoIngressos = ingressos.filter(i => i.id !== id);
+                localStorage.setItem('cinecalebe_ingressos', JSON.stringify(novoIngressos));
+                carregarIngressos();
+                atualizarResumo();
+                alert('Venda removida com sucesso!');
+            }
+        }
+
+        function atualizarResumo() {
+            const ingressos = JSON.parse(localStorage.getItem('cinecalebe_ingressos')) || [];
+
+            let totalIngressos = 0;
+            let faturamentoTotal = 0;
+
+            ingressos.forEach(ing => {
+                totalIngressos += ing.quantidade;
+                faturamentoTotal += ing.total;
+            });
+
+            document.getElementById('totalIngressos').textContent = totalIngressos;
+            document.getElementById('faturamentoTotal').textContent = `R$ ${faturamentoTotal.toFixed(2)}`;
+            document.getElementById('ticketMedio').textContent = totalIngressos > 0 ? `R$ ${(faturamentoTotal / totalIngressos).toFixed(2)}` : 'R$ 0.00';
+        }
+    </script>
+</body>
+</html>

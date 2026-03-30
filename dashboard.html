@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Avançado - CineCallebe</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-danger">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span class="cinecalebe-logo">🎬 CineCallebe</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cadastro-filmes.html">Filmes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cadastro-salas.html">Salas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cadastro-sessoes.html">Sessões</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="venda-ingressos.html">Vender Ingressos</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container-fluid py-5">
+            <h1 class="mb-5"><span class="text-danger">📊</span> Dashboard Avançado</h1>
+
+            <!-- KPIs Principais -->
+            <div class="row mb-5">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card bg-dark border-danger shadow-lg">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-danger fw-bold">Faturamento Total</h5>
+                            <h2 class="text-danger" id="faturamentoTotal">R$ 0,00</h2>
+                            <small class="text-light">Receita consolidada</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card bg-dark border-danger shadow-lg">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-danger fw-bold">Ingressos Vendidos</h5>
+                            <h2 class="text-success" id="ingressosVendidos">0</h2>
+                            <small class="text-light">Total de lugares vendidos</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card bg-dark border-danger shadow-lg">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-danger fw-bold">Taxa de Ocupação</h5>
+                            <h2 class="text-warning" id="taxaOcupacao">0%</h2>
+                            <small class="text-light">Média de ocupação</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card bg-dark border-danger shadow-lg">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-danger fw-bold">Ticket Médio</h5>
+                            <h2 class="text-info" id="ticketMedio">R$ 0,00</h2>
+                            <small class="text-light">Valor médio por ingresso</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Análises por Filme -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="card bg-dark border-danger shadow-lg">
+                        <div class="card-header bg-danger">
+                            <h5 class="card-title mb-0 text-dark fw-bold">🎬 Performance por Filme</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-dark table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-danger">Filme</th>
+                                            <th class="text-danger">Sessões</th>
+                                            <th class="text-danger">Ingressos Vendidos</th>
+                                            <th class="text-danger">Faturamento</th>
+                                            <th class="text-danger">Taxa Ocupação</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tabelaFilmes">
+                                        <tr>
+                                            <td colspan="5" class="text-center text-light py-3">
+                                                Nenhum dado disponível...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Análises por Sala -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="card bg-dark border-danger shadow-lg">
+                        <div class="card-header bg-danger">
+                            <h5 class="card-title mb-0 text-dark fw-bold">🎪 Performance por Sala</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-dark table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-danger">Sala</th>
+                                            <th class="text-danger">Capacidade</th>
+                                            <th class="text-danger">Sessões</th>
+                                            <th class="text-danger">Ingressos Vendidos</th>
+                                            <th class="text-danger">Taxa Ocupação</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tabelaSalas">
+                                        <tr>
+                                            <td colspan="5" class="text-center text-light py-3">
+                                                Nenhum dado disponível...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Análises por Horário -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="card bg-dark border-danger shadow-lg">
+                        <div class="card-header bg-danger">
+                            <h5 class="card-title mb-0 text-dark fw-bold">⏰ Performance por Horário</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-dark table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-danger">Horário</th>
+                                            <th class="text-danger">Sessões</th>
+                                            <th class="text-danger">Ingressos Vendidos</th>
+                                            <th class="text-danger">Faturamento</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tabelaHorarios">
+                                        <tr>
+                                            <td colspan="4" class="text-center text-light py-3">
+                                                Nenhum dado disponível...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Últimas Vendas -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card bg-dark border-danger shadow-lg">
+                        <div class="card-header bg-danger">
+                            <h5 class="card-title mb-0 text-dark fw-bold">🎫 Últimas Vendas (Top 10)</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-dark table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-danger">Data/Hora</th>
+                                            <th class="text-danger">Cliente</th>
+                                            <th class="text-danger">Filme</th>
+                                            <th class="text-danger">Ingressos</th>
+                                            <th class="text-danger">Total</th>
+                                            <th class="text-danger">Pagamento</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tabelaVendas">
+                                        <tr>
+                                            <td colspan="6" class="text-center text-light py-3">
+                                                Nenhuma venda registrada...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ações -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="card bg-dark border-danger shadow-lg">
+                        <div class="card-header bg-danger">
+                            <h5 class="card-title mb-0 text-dark fw-bold">⚙️ Ações</h5>
+                        </div>
+                        <div class="card-body">
+                            <button class="btn btn-danger me-2" onclick="exportarRelatorio()">
+                                📥 Exportar Relatório (JSON)
+                            </button>
+                            <button class="btn btn-outline-danger me-2" onclick="atualizarDashboard()">
+                                🔄 Atualizar Dashboard
+                            </button>
+                            <button class="btn btn-outline-danger" onclick="imprimirRelatorio()">
+                                🖨️  Imprimir Relatório
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark border-top border-danger text-center py-4 text-light">
+        <p>&copy; 2026 CineCallebe - Sistema de Controle de Cinema</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            atualizarDashboard();
+        });
+
+        function atualizarDashboard() {
+            atualizarKPIs();
+            atualizarAnaliseFilmes();
+            atualizarAnaliseSalas();
+            atualizarAnaliseHorarios();
+            atualizarUltimasVendas();
+        }
+
+        function atualizarKPIs() {
+            const ingressos = JSON.parse(localStorage.getItem('cinecalebe_ingressos')) || [];
+            const sessoes = JSON.parse(localStorage.getItem('cinecalebe_sessoes')) || [];
+
+            let totalVendas = 0;
+            let totalIngressos = 0;
+
+            ingressos.forEach(ing => {
+                totalVendas += ing.total;
+                totalIngressos += ing.quantidade;
+            });
+
+            let totalLugares = 0;
+            let lugaresVendidos = 0;
+
+            sessoes.forEach(sessao => {
+                const capacidade = sessao.lugaresVendidos + sessao.lugaresDisponiveis;
+                totalLugares += capacidade;
+                lugaresVendidos += (sessao.lugaresVendidos || 0);
+            });
+
+            const taxaOcupacao = totalLugares > 0 ? ((lugaresVendidos / totalLugares) * 100).toFixed(1) : 0;
+            const ticketMedio = totalIngressos > 0 ? (totalVendas / totalIngressos) : 0;
+
+            document.getElementById('faturamentoTotal').textContent = formatarMoedaBRL(totalVendas);
+            document.getElementById('ingressosVendidos').textContent = totalIngressos;
+            document.getElementById('taxaOcupacao').textContent = taxaOcupacao + '%';
+            document.getElementById('ticketMedio').textContent = formatarMoedaBRL(ticketMedio);
+        }
+
+        function atualizarAnaliseFilmes() {
+            const ingressos = JSON.parse(localStorage.getItem('cinecalebe_ingressos')) || [];
+            const sessoes = JSON.parse(localStorage.getItem('cinecalebe_sessoes')) || [];
+
+            const analyseFilmes = {};
+
+            // Organizar por filme
+            ingressos.forEach(ing => {
+                if (!analyseFilmes[ing.filmeName]) {
+                    analyseFilmes[ing.filmeName] = {
+                        sessoes: 0,
+                        ingressos: 0,
+                        faturamento: 0
+                    };
+                }
+                analyseFilmes[ing.filmeName].ingressos += ing.quantidade;
+                analyseFilmes[ing.filmeName].faturamento += ing.total;
+            });
+
+            sessoes.forEach(sessao => {
+                if (!analyseFilmes[sessao.filmeName]) {
+                    analyseFilmes[sessao.filmeName] = {
+                        sessoes: 0,
+                        ingressos: 0,
+                        faturamento: 0
+                    };
+                }
+                analyseFilmes[sessao.filmeName].sessoes += 1;
+            });
+
+            const tabela = document.getElementById('tabelaFilmes');
+
+            if (Object.keys(analyseFilmes).length === 0) {
+                tabela.innerHTML = '<tr><td colspan="5" class="text-center text-light py-3">Nenhum dado disponível...</td></tr>';
+                return;
+            }
+
+            tabela.innerHTML = Object.entries(analyseFilmes)
+                .sort((a, b) => b[1].faturamento - a[1].faturamento)
+                .map(([filme, dados]) => {
+                    const capacidadeSessoes = sessoes
+                        .filter(s => s.filmeName === filme)
+                        .reduce((sum, s) => sum + s.lugaresVendidos + s.lugaresDisponiveis, 0);
+                    
+                    const taxaOcupacao = capacidadeSessoes > 0 ? 
+                        ((dados.ingressos / capacidadeSessoes) * 100).toFixed(1) : '0';
+
+                    return `
+                        <tr>
+                            <td class="text-light">${filme}</td>
+                            <td class="text-light">${dados.sessoes}</td>
+                            <td class="text-light">${dados.ingressos}</td>
+                            <td class="text-success fw-bold">${formatarMoedaBRL(dados.faturamento)}</td>
+                            <td class="text-warning">${taxaOcupacao}%</td>
+                        </tr>
+                    `;
+                }).join('');
+        }
+
+        function atualizarAnaliseSalas() {
+            const ingressos = JSON.parse(localStorage.getItem('cinecalebe_ingressos')) || [];
+            const sessoes = JSON.parse(localStorage.getItem('cinecalebe_sessoes')) || [];
+            const salas = JSON.parse(localStorage.getItem('cinecalebe_salas')) || [];
+
+            const analyseSalas = {};
+
+            salas.forEach(sala => {
+                analyseSalas[sala.nome] = {
+                    capacidade: sala.capacidade,
+                    sessoes: 0,
+                    ingressos: 0
+                };
+            });
+
+            sessoes.forEach(sessao => {
+                if (analyseSalas[sessao.salaNome]) {
+                    analyseSalas[sessao.salaNome].sessoes += 1;
+                }
+            });
+
+            ingressos.forEach(ing => {
+                const sessao = sessoes.find(s => s.id === ing.sessaoId);
+                if (sessao && analyseSalas[sessao.salaNome]) {
+                    analyseSalas[sessao.salaNome].ingressos += ing.quantidade;
+                }
+            });
+
+            const tabela = document.getElementById('tabelaSalas');
+
+            if (Object.keys(analyseSalas).length === 0) {
+                tabela.innerHTML = '<tr><td colspan="5" class="text-center text-light py-3">Nenhum dado disponível...</td></tr>';
+                return;
+            }
+
+            tabela.innerHTML = Object.entries(analyseSalas)
+                .map(([sala, dados]) => {
+                    const taxaOcupacao = dados.capacidade > 0 ? 
+                        ((dados.ingressos / (dados.capacidade * dados.sessoes)) * 100).toFixed(1) : '0';
+
+                    return `
+                        <tr>
+                            <td class="text-light">${sala}</td>
+                            <td class="text-light">${dados.capacidade}</td>
+                            <td class="text-light">${dados.sessoes}</td>
+                            <td class="text-light">${dados.ingressos}</td>
+                            <td class="text-warning">${taxaOcupacao}%</td>
+                        </tr>
+                    `;
+                }).join('');
+        }
+
+        function atualizarAnaliseHorarios() {
+            const ingressos = JSON.parse(localStorage.getItem('cinecalebe_ingressos')) || [];
+            const sessoes = JSON.parse(localStorage.getItem('cinecalebe_sessoes')) || [];
+
+            const analyseHorarios = {};
+
+            sessoes.forEach(sessao => {
+                if (!analyseHorarios[sessao.hora]) {
+                    analyseHorarios[sessao.hora] = {
+                        sessoes: 0,
+                        ingressos: 0,
+                        faturamento: 0
+                    };
+                }
+                analyseHorarios[sessao.hora].sessoes += 1;
+            });
+
+            ingressos.forEach(ing => {
+                const sessao = sessoes.find(s => s.id === ing.sessaoId);
+                if (sessao) {
+                    analyseHorarios[sessao.hora].ingressos += ing.quantidade;
+                    analyseHorarios[sessao.hora].faturamento += ing.total;
+                }
+            });
+
+            const tabela = document.getElementById('tabelaHorarios');
+
+            if (Object.keys(analyseHorarios).length === 0) {
+                tabela.innerHTML = '<tr><td colspan="4" class="text-center text-light py-3">Nenhum dado disponível...</td></tr>';
+                return;
+            }
+
+            tabela.innerHTML = Object.entries(analyseHorarios)
+                .sort((a, b) => a[0].localeCompare(b[0]))
+                .map(([horario, dados]) => {
+                    return `
+                        <tr>
+                            <td class="text-light">${horario}</td>
+                            <td class="text-light">${dados.sessoes}</td>
+                            <td class="text-light">${dados.ingressos}</td>
+                            <td class="text-success fw-bold">${formatarMoedaBRL(dados.faturamento)}</td>
+                        </tr>
+                    `;
+                }).join('');
+        }
+
+        function atualizarUltimasVendas() {
+            const ingressos = JSON.parse(localStorage.getItem('cinecalebe_ingressos')) || [];
+            const tabela = document.getElementById('tabelaVendas');
+
+            if (ingressos.length === 0) {
+                tabela.innerHTML = '<tr><td colspan="6" class="text-center text-light py-3">Nenhuma venda registrada...</td></tr>';
+                return;
+            }
+
+            tabela.innerHTML = ingressos
+                .reverse()
+                .slice(0, 10)
+                .map(ing => {
+                    return `
+                        <tr>
+                            <td class="text-light">${ing.data} ${ing.hora}</td>
+                            <td class="text-light">${ing.nomeCliente}</td>
+                            <td class="text-light">${ing.filmeName}</td>
+                            <td class="text-light">${ing.quantidade}</td>
+                            <td class="text-success fw-bold">${formatarMoedaBRL(ing.total)}</td>
+                            <td class="text-light">${ing.tipoPagamento}</td>
+                        </tr>
+                    `;
+                }).join('');
+        }
+
+        function formatarMoedaBRL(valor) {
+            return new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            }).format(valor);
+        }
+
+        function exportarRelatorio() {
+            const dados = {
+                dataRelatorio: new Date().toLocaleString('pt-BR'),
+                kpis: {
+                    faturamentoTotal: document.getElementById('faturamentoTotal').textContent,
+                    ingressosVendidos: document.getElementById('ingressosVendidos').textContent,
+                    taxaOcupacao: document.getElementById('taxaOcupacao').textContent,
+                    ticketMedio: document.getElementById('ticketMedio').textContent
+                },
+                filmes: JSON.parse(localStorage.getItem('cinecalebe_filmes')) || [],
+                salas: JSON.parse(localStorage.getItem('cinecalebe_salas')) || [],
+                sessoes: JSON.parse(localStorage.getItem('cinecalebe_sessoes')) || [],
+                ingressos: JSON.parse(localStorage.getItem('cinecalebe_ingressos')) || []
+            };
+
+            const json = JSON.stringify(dados, null, 2);
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `relatorio_cinecalebe_${new Date().getTime()}.json`;
+            link.click();
+
+            alert('Relatório exportado com sucesso!');
+        }
+
+        function imprimirRelatorio() {
+            const conteudo = `
+                CINECALEBE - RELATÓRIO CONSOLIDADO
+                Gerado em: ${new Date().toLocaleString('pt-BR')}
+                
+                === RESUMO EXECUTIVO ===
+                Faturamento Total: ${document.getElementById('faturamentoTotal').textContent}
+                Ingressos Vendidos: ${document.getElementById('ingressosVendidos').textContent}
+                Taxa de Ocupação: ${document.getElementById('taxaOcupacao').textContent}
+                Ticket Médio: ${document.getElementById('ticketMedio').textContent}
+                
+                Para mais detalhes, acesse o Dashboard Avançado.
+            `;
+
+            const janela = window.open('', '', 'width=800,height=600');
+            janela.document.write('<pre>' + conteudo + '</pre>');
+            janela.print();
+        }
+    </script>
+</body>
+</html>

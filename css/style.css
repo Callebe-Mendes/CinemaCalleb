@@ -1,0 +1,377 @@
+/* ===========================================
+ * CineCallebe - Tema Vermelho e Preto
+ * Sistema de Controle de Cinema
+ * =========================================== */
+
+:root {
+    --cinecalebe-red: #dc3545;
+    --cinecalebe-dark: #1a1a1a;
+    --cinecalebe-gray: #2d2d2d;
+    --cinecalebe-light: #f8f9fa;
+}
+
+/* ==================== CORES GERAIS ==================== */
+body {
+    background-color: var(--cinecalebe-dark);
+    color: var(--cinecalebe-light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ==================== NAVBAR ==================== */
+.navbar-dark {
+    background-color: var(--cinecalebe-dark) !important;
+    box-shadow: 0 4px 8px rgba(220, 53, 69, 0.2);
+}
+
+.cinecalebe-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--cinecalebe-red) !important;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.navbar-nav .nav-link {
+    color: var(--cinecalebe-light) !important;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    margin-left: 10px;
+}
+
+.navbar-nav .nav-link:hover {
+    color: var(--cinecalebe-red) !important;
+    text-shadow: 0 0 10px rgba(220, 53, 69, 0.5);
+}
+
+.navbar-nav .nav-link.active {
+    color: var(--cinecalebe-red) !important;
+    border-bottom: 3px solid var(--cinecalebe-red);
+}
+
+/* ==================== MAIN CONTENT ==================== */
+.main-content {
+    min-height: calc(100vh - 200px);
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+/* ==================== CARDS ==================== */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 2px solid var(--cinecalebe-red) !important;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(220, 53, 69, 0.3) !important;
+}
+
+.card.bg-dark {
+    background-color: var(--cinecalebe-gray) !important;
+}
+
+.card-header.bg-danger {
+    background-color: var(--cinecalebe-red) !important;
+    color: white;
+    border-bottom: 3px solid #b31d36;
+}
+
+/* ==================== FORMULÁRIOS ==================== */
+.form-control,
+.form-select {
+    background-color: var(--cinecalebe-gray) !important;
+    color: var(--cinecalebe-light) !important;
+    border: 1px solid var(--cinecalebe-red) !important;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--cinecalebe-dark) !important;
+    color: var(--cinecalebe-light) !important;
+    border-color: var(--cinecalebe-red) !important;
+    box-shadow: 0 0 10px rgba(220, 53, 69, 0.3);
+}
+
+.form-label {
+    color: var(--cinecalebe-red);
+    font-weight: 600;
+}
+
+/* ==================== BOTÕES ==================== */
+.btn-danger {
+    background-color: var(--cinecalebe-red) !important;
+    border-color: var(--cinecalebe-red) !important;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(220, 53, 69, 0.2);
+}
+
+.btn-danger:hover {
+    background-color: #b31d36 !important;
+    border-color: #b31d36 !important;
+    box-shadow: 0 6px 12px rgba(220, 53, 69, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-danger:active {
+    transform: translateY(0);
+}
+
+.btn-outline-danger {
+    color: var(--cinecalebe-red) !important;
+    border-color: var(--cinecalebe-red) !important;
+    font-weight: 500;
+}
+
+.btn-outline-danger:hover {
+    background-color: var(--cinecalebe-red) !important;
+    border-color: var(--cinecalebe-red) !important;
+    color: white !important;
+    box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+}
+
+.btn-sm {
+    font-size: 0.875rem;
+    padding: 0.4rem 0.8rem;
+}
+
+/* ==================== LISTA DE GRUPOS ==================== */
+.list-group-item {
+    background-color: var(--cinecalebe-gray) !important;
+    border: 1px solid var(--cinecalebe-red) !important;
+    color: var(--cinecalebe-light) !important;
+    transition: all 0.3s ease;
+}
+
+.list-group-item:hover {
+    background-color: #404040 !important;
+    box-shadow: 0 4px 8px rgba(220, 53, 69, 0.2);
+}
+
+/* ==================== TEXTOS ==================== */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--cinecalebe-light);
+    font-weight: 700;
+}
+
+.text-danger {
+    color: var(--cinecalebe-red) !important;
+}
+
+.display-4 {
+    font-size: 3.5rem;
+    font-weight: 800;
+}
+
+/* ==================== ALERTAS ==================== */
+.alert-danger {
+    background-color: rgba(220, 53, 69, 0.2) !important;
+    border: 2px solid var(--cinecalebe-red) !important;
+    color: var(--cinecalebe-light) !important;
+}
+
+.alert-danger strong {
+    color: var(--cinecalebe-red);
+}
+
+/* ==================== RESUMO/STATS ==================== */
+.stat-box {
+    padding: 20px;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.stat-box:hover {
+    transform: scale(1.05);
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--cinecalebe-red);
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    font-size: 0.95rem;
+    color: var(--cinecalebe-light);
+    margin-bottom: 0;
+}
+
+/* ==================== BARRA DE PROGRESSO ==================== */
+.progress {
+    background-color: var(--cinecalebe-dark) !important;
+    border: 1px solid var(--cinecalebe-red);
+    border-radius: 5px;
+}
+
+.progress-bar {
+    background-color: var(--cinecalebe-red) !important;
+    font-weight: 600;
+    color: white;
+}
+
+/* ==================== FOOTER ==================== */
+footer {
+    background-color: var(--cinecalebe-dark) !important;
+    border-top: 2px solid var(--cinecalebe-red) !important;
+    margin-top: 4rem;
+}
+
+footer p {
+    color: var(--cinecalebe-light);
+    margin-bottom: 0;
+    font-weight: 500;
+}
+
+/* ==================== EFEITOS ESPECIAIS ==================== */
+.hover-lift {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hover-lift:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 30px rgba(220, 53, 69, 0.4) !important;
+}
+
+/* ==================== SCROLL ==================== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--cinecalebe-gray);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--cinecalebe-red);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #b31d36;
+}
+
+/* ==================== RESPONSIVIDADE ==================== */
+@media (max-width: 768px) {
+    .display-4 {
+        font-size: 2rem;
+    }
+
+    .stat-number {
+        font-size: 1.8rem;
+    }
+
+    .cinecalebe-logo {
+        font-size: 1.2rem;
+    }
+
+    .navbar-nav .nav-link {
+        margin-left: 0;
+        padding: 0.5rem 0 !important;
+    }
+}
+
+/* ==================== ANIMAÇÕES ==================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* ==================== TABELAS ==================== */
+.table {
+    color: var(--cinecalebe-light);
+}
+
+.table-dark {
+    background-color: var(--cinecalebe-gray) !important;
+    border-color: var(--cinecalebe-red) !important;
+}
+
+.table-dark thead th {
+    background-color: var(--cinecalebe-red) !important;
+    color: white;
+    border-color: var(--cinecalebe-red) !important;
+}
+
+.table-dark tbody tr:hover {
+    background-color: #404040 !important;
+}
+
+/* ==================== BADGES ==================== */
+.badge {
+    font-weight: 600;
+}
+
+.badge.bg-danger {
+    background-color: var(--cinecalebe-red) !important;
+}
+
+/* ==================== BREADCRUMB ==================== */
+.breadcrumb {
+    background-color: var(--cinecalebe-gray) !important;
+    border: 1px solid var(--cinecalebe-red);
+}
+
+.breadcrumb a {
+    color: var(--cinecalebe-red) !important;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+/* ==================== MODAL ==================== */
+.modal-content {
+    background-color: var(--cinecalebe-gray) !important;
+    border: 2px solid var(--cinecalebe-red) !important;
+    color: var(--cinecalebe-light) !important;
+}
+
+.modal-header {
+    background-color: var(--cinecalebe-red) !important;
+    color: white;
+    border-bottom: 2px solid #b31d36 !important;
+}
+
+.modal-header .btn-close:focus {
+    box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
+}
+
+.modal-footer {
+    border-top: 1px solid var(--cinecalebe-red);
+}
+
+/* ==================== ESTILOS ADICIONAIS ==================== */
+.shadow-lg {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
+}
+
+.border-danger {
+    border-color: var(--cinecalebe-red) !important;
+}
+
+.text-light {
+    color: var(--cinecalebe-light) !important;
+}
+
+.bg-dark {
+    background-color: var(--cinecalebe-dark) !important;
+}
+
+.bg-secondary {
+    background-color: var(--cinecalebe-gray) !important;
+}

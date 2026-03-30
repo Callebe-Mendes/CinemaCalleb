@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineCallebe - Sistema de Controle de Cinema</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-danger">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span class="cinecalebe-logo">🎬 CineCallebe</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="cadastro-filmes.html">Filmes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cadastro-salas.html">Salas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cadastro-sessoes.html">Sessões</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="venda-ingressos.html">Vender Ingressos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="listagem-sessoes.html">Sessões Disponíveis</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="limparDados(); return false;">Limpar Dados</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container-fluid py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">
+                        Bem-vindo ao <span class="text-danger">CineCallebe</span>
+                    </h1>
+                    <p class="lead mb-4">
+                        Sistema completo e robusto para gerenciar seu cinema. Controle filmes, salas, sessões e vendas de ingressos com facilidade.
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="cadastro-filmes.html" class="btn btn-danger btn-lg">Gerenciar Filmes</a>
+                        <a href="listagem-sessoes.html" class="btn btn-outline-danger btn-lg">Ver Sessões</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card bg-dark border-danger shadow-lg">
+                        <div class="card-body text-danger text-center py-5">
+                            <h4 class="card-title">📊 Resumo do Sistema</h4>
+                            <div class="row mt-4">
+                                <div class="col-md-4">
+                                    <div class="stat-box">
+                                        <h5 id="totalFilmes" class="stat-number">0</h5>
+                                        <p class="stat-label">Filmes</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="stat-box">
+                                        <h5 id="totalSalas" class="stat-number">0</h5>
+                                        <p class="stat-label">Salas</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="stat-box">
+                                        <h5 id="totalSessoes" class="stat-number">0</h5>
+                                        <p class="stat-label">Sessões</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recursos do Sistema -->
+            <div class="row mt-5">
+                <div class="col-md-3 mb-4">
+                    <div class="card bg-dark border-danger h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-danger">📽️ Filmes</h5>
+                            <p class="card-text text-light">Cadastre e gerencie todos os filmes em cartaz</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card bg-dark border-danger h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-danger">🎪 Salas</h5>
+                            <p class="card-text text-light">Configure suas salas de projeção</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card bg-dark border-danger h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-danger">⏰ Sessões</h5>
+                            <p class="card-text text-light">Agende sessões de cinema</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card bg-dark border-danger h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-danger">🎫 Ingressos</h5>
+                            <p class="card-text text-light">Venda ingressos para suas sessões</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark border-top border-danger text-center py-4 mt-5 text-light">
+        <p>&copy; 2026 CineCallebe - Sistema de Controle de Cinema. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            atualizarResumo();
+        });
+
+        function atualizarResumo() {
+            const filmes = JSON.parse(localStorage.getItem('cinecalebe_filmes')) || [];
+            const salas = JSON.parse(localStorage.getItem('cinecalebe_salas')) || [];
+            const sessoes = JSON.parse(localStorage.getItem('cinecalebe_sessoes')) || [];
+
+            document.getElementById('totalFilmes').textContent = filmes.length;
+            document.getElementById('totalSalas').textContent = salas.length;
+            document.getElementById('totalSessoes').textContent = sessoes.length;
+        }
+
+        function limparDados() {
+            if (confirm('Tem certeza que deseja limpar todos os dados do sistema? Esta ação não pode ser desfeita!')) {
+                localStorage.removeItem('cinecalebe_filmes');
+                localStorage.removeItem('cinecalebe_salas');
+                localStorage.removeItem('cinecalebe_sessoes');
+                localStorage.removeItem('cinecalebe_ingressos');
+                alert('Todos os dados foram limpos com sucesso!');
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
